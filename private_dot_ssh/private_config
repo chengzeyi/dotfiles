@@ -1,3 +1,6 @@
+# Machine-local hosts live in ~/.ssh/config.local (not tracked in dotfiles).
+Include ~/.ssh/config.local
+
 Host *
   StrictHostKeyChecking yes
   ServerAliveInterval 60
