@@ -188,11 +188,6 @@ command -v fzf &> /dev/null && alias f="fzf --bind '?:toggle-preview' --preview-
 
 command -v github-copilot-cli &> /dev/null && eval "$(github-copilot-cli alias -- "$0")"
 
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(~/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completions
 
 # Start ssh-agent if it's not already running
 if [ -z "$SSH_AUTH_SOCK" ] && command -v ssh-agent &> /dev/null; then
