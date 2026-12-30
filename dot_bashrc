@@ -18,7 +18,10 @@ shopt -s histappend
 HISTSIZE=10000
 HISTFILESIZE=20000
 
-export PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r"
+# Do not export PROMPT_COMMAND: tmux and child shells would inherit hook names
+# (e.g. Termius _termius_si_*) without the functions. Drop any inherited value.
+[[ $(declare -p PROMPT_COMMAND 2>/dev/null) == "declare -x"* ]] && unset PROMPT_COMMAND
+PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r"
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
